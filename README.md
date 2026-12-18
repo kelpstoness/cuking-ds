@@ -108,8 +108,9 @@ IndoBERT dipilih untuk inferensi karena memperoleh Macro-F1 lebih tinggi pada va
 - Label sentimen dan confidence merupakan keluaran model, bukan penilaian kebenaran. Confidence tidak dikalibrasi sebagai probabilitas kepastian.
 - Data training berbeda domain dari ulasan target Bilik Kucing; pergeseran domain dapat memengaruhi hasil. Tinjau ulasan dan prediksi secara manual sebelum menggunakannya sebagai dasar keputusan bisnis.
 - Ulasan dan tautan foto disimpan di `reviews-data.js` agar dashboard statis dapat menampilkannya. Konten tersebut dapat diakses oleh pengunjung situs publik.
-- Notebook training disertakan, tetapi `train_id_en.csv` dan CSV sumber ulasan tidak disertakan dalam paket ini.
+- Folder ini menyertakan `train_id_en.csv` dan `Outscraper-20261217095216s82a7_indobert_predictions.csv`. CSV mentah yang dibaca notebook (`Outscraper-20261217095216s82a7.csv`) tidak disertakan, sehingga reproduksi inferensi memerlukan file sumber tersebut.
 - Notebook menyertakan output tersimpan untuk meninjau analisis dan hasil tanpa menjalankan ulang. Output juga memuat sebagian data ulasan, sehingga isinya dapat dilihat oleh pengunjung repository publik.
+- CSV prediksi berisi data ulasan dan hasil klasifikasi, sehingga dapat diakses jika repository atau situs dipublikasikan.
 
 ## 7. Struktur Folder
 
@@ -120,9 +121,11 @@ Dashboard-Sentimen/
 ├── app.js
 ├── reviews-data.js
 ├── Sentimen_Bilik_Kucing.ipynb
-├── 03 LOGOS/
+├── Outscraper-20261217095216s82a7_indobert_predictions.csv
+├── train_id_en.csv
+├── LOGO/
 │   └── logo ig white.png
-├── 06 ILLUSTRATIONS/
+├── ILLUSTRATIONS/
 │   ├── Blob 1.png
 │   ├── Cloud 1.png
 │   ├── Dusty 1 - Copy.png
@@ -144,7 +147,7 @@ Kemudian buka `http://localhost:8000`.
 
 Notebook [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) menyimpan output analisis, grafik, evaluasi, dan inferensi sebagai bukti hasil eksperimen. Output tersebut dapat ditinjau langsung di GitHub tanpa menjalankan ulang notebook. Dashboard juga tidak memerlukan notebook untuk berjalan.
 
-Jika eksperimen perlu direproduksi, sediakan `train_id_en.csv` dan `Outscraper-20261217095216s82a7.csv`, lalu sesuaikan direktori data pada cell setup dengan lokasi file. Setup notebook saat ini menggunakan lingkungan Google Colab asal.
+Untuk mereproduksi eksperimen, gunakan `train_id_en.csv` dan sediakan CSV mentah `Outscraper-20261217095216s82a7.csv` yang tidak disertakan di folder ini. Sesuaikan direktori data pada cell setup dengan lokasi file. Setup notebook saat ini menggunakan lingkungan Google Colab asal.
 
 ## 9. Publikasi di Vercel
 
@@ -156,7 +159,7 @@ Dashboard ini merupakan situs statis HTML, CSS, dan JavaScript. Tidak memerlukan
 4. Pilih **Other** sebagai framework preset. Aktifkan **Override** pada Build Command dan biarkan kolomnya kosong agar Vercel melewati proses build. Karena folder ini tidak memiliki direktori `public`, Output Directory default-nya adalah root (`.`), yaitu folder yang berisi `index.html`.
 5. Pilih **Deploy**. Setelah deployment pertama selesai, Vercel menampilkan URL situs. Commit berikutnya ke branch yang terhubung akan memicu deployment baru.
 
-Vercel harus menerima folder yang berisi `index.html`, `styles.css`, `app.js`, `reviews-data.js`, serta folder aset `03 LOGOS` dan `06 ILLUSTRATIONS`. Tinjau kembali konten `reviews-data.js` dan output notebook sebelum publikasi karena isinya dapat diakses melalui repository publik.
+Vercel harus menerima folder yang berisi `index.html`, `styles.css`, `app.js`, `reviews-data.js`, serta folder aset `LOGO` dan `ILLUSTRATIONS`. Tinjau kembali konten `reviews-data.js`, CSV prediksi, dan output notebook sebelum publikasi karena isinya dapat diakses melalui repository publik.
 
 ## 10. Bukti Main Quest dan Side Quest
 

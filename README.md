@@ -2,6 +2,8 @@
 
 Dashboard interaktif untuk membantu pemantauan ulasan pelanggan Bilik Kucing Depok dari Google Maps. Dashboard ini merupakan implementasi **Side Quest: Dasbor untuk Memantau Bisnis** pada proyek Capstone, dan menyajikan hasil analisis data serta prediksi sentimen IndoBERT dari notebook proyek.
 
+**Dashboard aktif:** [Buka Dashboard Pemantauan Bilik Kucing](https://dashboard-cuking.vercel.app/)
+
 ## Daftar Isi
 
 1. [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)

@@ -101,7 +101,7 @@ Ulasan Google Maps belum memiliki label sentimen hasil anotasi manual. Karena it
 
 ### API prediksi
 
-API menggunakan FastAPI dan memuat `model.safetensors`, konfigurasi, dan tokenizer dari folder lokal. Layanan tercatat berjalan di Hugging Face Spaces:
+API menggunakan FastAPI dan memuat `model.safetensors`, konfigurasi, dan tokenizer dari folder lokal. Bobot `model.safetensors` disimpan di [Google Drive](https://drive.google.com/file/d/1hbIMNohPPAtMD2HOQ5dsCdBVnD4Pra3a/view?usp=drive_link), bukan di repository karena batas ukuran GitHub. Layanan tercatat berjalan di Hugging Face Spaces:
 
 | Fungsi | Endpoint |
 | --- | --- |
@@ -177,7 +177,6 @@ Dashboard-Sentimen/
 ├── Model/
 │   ├── app.py
 │   ├── inference.py
-│   ├── model.safetensors
 │   ├── config.json
 │   ├── tokenizer.json
 │   ├── tokenizer_config.json

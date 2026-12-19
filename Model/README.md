@@ -20,10 +20,13 @@ Folder ini memuat notebook eksperimen sentimen, data training, data ulasan targe
 | `Outscraper-20261217095216s82a7.csv` | Snapshot 303 ulasan Google Maps sebagai data target |
 | `Outscraper-20261217095216s82a7_indobert_predictions.csv` | Hasil prediksi pada snapshot target |
 | `app.py`, `inference.py` | API dan alur inferensi |
-| `model.safetensors`, `config.json`, `tokenizer.json`, `tokenizer_config.json` | Bobot, konfigurasi, dan tokenizer untuk model API |
+| [Bobot `model.safetensors`](https://drive.google.com/file/d/1hbIMNohPPAtMD2HOQ5dsCdBVnD4Pra3a/view?usp=drive_link) | Unduh bobot model IndoBERT dari Google Drive; file tidak disimpan di repository karena ukurannya melebihi batas GitHub |
+| `config.json`, `tokenizer.json`, `tokenizer_config.json` | Konfigurasi dan tokenizer untuk model API |
 | `requirements.txt`, `Dockerfile` | Dependensi dan konfigurasi deployment |
 
 Data training bersumber dari [Open Data.csv dari Jakarta Restaurant Sentiment Data](https://github.com/Sleepy-Natto/jakarta-restaurant-sentiment-data/blob/main/Open%20Data.csv) dan [data_train_full.tsv dari Dataset Prosa](https://www.kaggle.com/datasets/ilhamfp31/dataset-prosa?resource=download&select=data_train_full.tsv). Ulasan target Bilik Kucing tidak digunakan untuk training atau validation.
+
+Untuk menjalankan API secara lokal atau membangun ulang Space, unduh bobot dari tautan Google Drive di atas dan letakkan sebagai `Model/model.safetensors` bersama file konfigurasi dan tokenizer. Pastikan akses Google Drive diatur agar anggota tim yang memerlukan file dapat mengunduhnya.
 
 ## Alamat layanan
 
@@ -131,7 +134,7 @@ Notebook [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mendokumenta
 
   Angka ini hanya berlaku untuk validation internal, bukan evaluasi pada ulasan Google Maps Bilik Kucing.
 - IndoBERT memprediksi ulasan Google Maps yang memiliki teks. Ekspor `Outscraper-20261217095216s82a7_indobert_predictions.csv` mempertahankan semua baris sumber; ulasan tanpa teks ditandai tidak dapat diprediksi.
-- Bundle model untuk API sudah disertakan langsung di folder ini; `app.py` memuat bobot dan tokenizer dari direktori lokal. Folder artefak eksperimen `model_artifacts/` dan file baseline TF-IDF `.joblib` tidak disertakan. Checkpoint IndoBERT berukuran sekitar 249 MB, jadi gunakan Git LFS atau penyimpanan model khusus jika perlu mengunggahnya ke GitHub.
+- Kode API, konfigurasi, dan tokenizer disertakan di folder ini, tetapi bobot `model.safetensors` disimpan terpisah di [Google Drive](https://drive.google.com/file/d/1hbIMNohPPAtMD2HOQ5dsCdBVnD4Pra3a/view?usp=drive_link) karena berukuran sekitar 249 MB. Unduh dan letakkan di direktori ini sebelum menjalankan API atau membangun ulang deployment. Folder artefak eksperimen `model_artifacts/` dan file baseline TF-IDF `.joblib` tidak disertakan.
 
 ### Menjalankan notebook
 
@@ -229,12 +232,12 @@ Semua file berikut ditempatkan langsung di folder utama repository Space:
 | `tokenizer.json` | Tokenizer model |
 | `tokenizer_config.json` | Konfigurasi tokenizer |
 
-Sertakan file tokenizer tambahan dari paket model jika ada. Model dibaca dari direktori lokal aplikasi; deployment ini tidak memerlukan `MODEL_REPO_ID` atau unduhan model saat runtime.
+Unduh `model.safetensors` dari [Google Drive](https://drive.google.com/file/d/1hbIMNohPPAtMD2HOQ5dsCdBVnD4Pra3a/view?usp=drive_link), lalu letakkan bersama file deployment sebelum mengunggahnya ke Space. Sertakan file tokenizer tambahan dari paket model jika ada. Model dibaca dari direktori lokal aplikasi; deployment ini tidak memerlukan `MODEL_REPO_ID` atau unduhan model saat runtime.
 
 ## Deployment ke Hugging Face Spaces
 
 1. Buat Space dengan SDK **Docker** dan hardware **CPU Basic**.
-2. Upload file aplikasi, bobot, konfigurasi, serta tokenizer ke folder utama Space.
+2. Unduh bobot `model.safetensors` dari Google Drive, lalu unggah file aplikasi, bobot, konfigurasi, serta tokenizer ke folder utama Space.
 3. Buka **Settings → Variables and secrets** dan tambahkan secret bernama `SENTIMENT_API_KEY`.
 4. Tunggu build dan startup selesai. Jika startup gagal, periksa logs.
 5. Uji `/health`, lalu kirim request terautentikasi ke `/predict`.

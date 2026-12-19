@@ -1,12 +1,3 @@
----
-title: Bilik Kucing Sentiment Model
-emoji: 🐱
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
----
-
 # Model Sentimen Bilik Kucing
 
 Folder ini memuat notebook eksperimen sentimen, data training, data ulasan target, dan hasil prediksi untuk dashboard. Model klasifikasi yang dipilih adalah IndoBERT fine-tuned untuk dua kelas: `negatif` dan `positif`. Dokumentasi API di bawah menjelaskan layanan inferensi yang dipublikasikan secara terpisah di Hugging Face Spaces.

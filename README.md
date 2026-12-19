@@ -1,194 +1,214 @@
-# Dashboard dan Analisis Data Bilik Kucing
+# Bilik Kucing — Dashboard dan Analisis Data
 
-Dashboard interaktif untuk membantu pemantauan ulasan pelanggan Bilik Kucing Depok dari Google Maps. Dashboard ini merupakan implementasi **Side Quest: Dasbor untuk Memantau Bisnis** pada proyek Capstone, dan menyajikan hasil analisis data serta prediksi sentimen IndoBERT dari notebook proyek.
+Repository ini memuat tiga luaran Data Science untuk Bilik Kucing: dashboard pemantauan ulasan, model klasifikasi sentimen ulasan beserta API inferensinya, dan analisis data calon adopter serta kucing. Masing-masing komponen dipisahkan dalam folder sendiri agar dokumentasi, data, dan cara penggunaannya mudah ditemukan.
 
 **Dashboard aktif:** [Buka Dashboard Pemantauan Bilik Kucing](https://dashboard-cuking.vercel.app/)
 
 ## Daftar Isi
 
-1. [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
-2. [Keterkaitan dengan Quest](#keterkaitan-dengan-quest)
-3. [Sumber Data dan Alur Model](#sumber-data-dan-alur-model)
-   - [Analisis Data Adopsi dan Pencocokan](#analisis-data-adopsi-dan-pencocokan)
-4. [Hasil Evaluasi Model](#hasil-evaluasi-model)
-5. [Fitur Dashboard](#fitur-dashboard)
-6. [Batasan dan Interpretasi](#batasan-dan-interpretasi)
-7. [Struktur Folder](#struktur-folder)
-8. [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
-9. [Publikasi di Vercel](#publikasi-di-vercel)
-10. [Bukti Main Quest dan Side Quest](#bukti-main-quest-dan-side-quest)
+- [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
+- [Luaran dan Akses](#luaran-dan-akses)
+- [Dashboard Pemantauan Ulasan](#dashboard-pemantauan-ulasan)
+- [Model Sentimen dan API](#model-sentimen-dan-api)
+- [Analisis Data Adopsi dan Pencocokan](#analisis-data-adopsi-dan-pencocokan)
+- [Ringkasan Evaluasi dan Batasan](#ringkasan-evaluasi-dan-batasan)
+- [Sumber Data](#sumber-data)
+- [Struktur Repository](#struktur-repository)
+- [Menjalankan Dashboard Secara Lokal](#menjalankan-dashboard-secara-lokal)
+- [Privasi dan Penggunaan Data](#privasi-dan-penggunaan-data)
 
-## 1. Latar Belakang dan Tujuan
+## Latar Belakang dan Tujuan
 
-Ulasan pelanggan berisi masukan tentang pengalaman berkunjung, sementara rating dan volume ulasan memberikan gambaran umum tentang persepsi pelanggan. Dashboard ini merangkum informasi tersebut agar tim Bilik Kucing dapat meninjau rating, tren ulasan, dan hasil klasifikasi sentimen dalam satu tampilan.
+Bilik Kucing adalah kafe kucing yang juga menyediakan layanan adopsi. Repository ini mendokumentasikan pekerjaan Data Science yang mendukung pemantauan ulasan dan eksplorasi data adopsi:
 
-Analisis sentimen dilakukan terhadap teks ulasan menggunakan IndoBERT. Rating Google Maps ditampilkan sebagai indikator bisnis, tetapi tidak digunakan sebagai fitur maupun label untuk mengukur performa model pada ulasan target.
+| Kebutuhan | Luaran | Kegunaan |
+| --- | --- | --- |
+| Memantau rating, ulasan, dan ringkasan sentimen pelanggan. | Dashboard web statis. | Membantu pengelola meninjau snapshot ulasan dalam satu tampilan. |
+| Mengelompokkan ulasan berteks menjadi sentimen positif atau negatif. | Model IndoBERT dan API prediksi. | Menyediakan label sentimen sebagai ringkasan awal ulasan. |
+| Memahami profil serta minat calon adopter dan kecocokannya dengan kucing. | Notebook analisis deskriptif. | Menyediakan temuan agregat dan masukan bagi pengelola serta tim pengembang. |
 
-## 2. Keterkaitan dengan Quest
+Ketiga luaran memiliki tujuan dan sumber data yang berbeda. Model sentimen pada folder `Model/` tidak sama dengan model rekomendasi adopsi; notebook `Data Analisis/` menganalisis data pendaftar dan tidak mengukur akurasi sistem rekomendasi.
 
-Dashboard ini mendukung hasil **Main Quest Data Science** dan **Main Quest Model Prediksi** dengan menyajikan ringkasan ulasan serta hasil prediksi model. Fokus dokumentasi ini adalah Side Quest **Dasbor untuk Memantau Bisnis**.
+## Luaran dan Akses
 
-| Kriteria sidequest | Status | Implementasi |
-| --- | :---: | --- |
-| Mengembangkan dashboard interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai | Selesai | Dashboard web interaktif dibuat dengan HTML, CSS, dan JavaScript. |
-| Menampilkan indikator bisnis dan filter yang relevan | Selesai | Tersedia metrik ulasan, rating, sentimen, tren bulanan, pencarian, serta filter. |
-| Menggunakan data primer atau data publik yang relevan dengan karakteristik bisnis | Selesai | Menggunakan ulasan publik Google Maps untuk Bilik Kucing Depok. |
-| Menjamin pembaruan data melalui unggahan file atau koneksi sumber data | Belum | Dashboard saat ini menggunakan snapshot data statis dan belum memiliki mekanisme pembaruan. |
-| Mengintegrasikan dashboard ke aplikasi web bersama tim Full-Stack | Belum | Dashboard dipublikasikan terpisah sebagai situs statis. |
+| Komponen | Isi | Dokumentasi atau akses |
+| --- | --- | --- |
+| Dashboard | Ringkasan rating, ulasan, sentimen, tren, dan foto. | [Dashboard aktif](https://dashboard-cuking.vercel.app/) · [README Dashboard](Dashboard/README.md) |
+| Model sentimen | Notebook training/evaluasi, data ulasan target, hasil prediksi, dan API FastAPI. | [README Model](Model/README.md) · [Swagger API](https://artixz20-fundraise.hf.space/docs) |
+| Analisis adopsi | Notebook profil dan minat pendaftar, profil empat kucing open adopt, dan rekomendasi. | [README Data Analisis](Data%20Analisis/README.md) · [Spreadsheet pendukung](https://docs.google.com/spreadsheets/d/1xTqSfPbIId4OpeS9uryZnambm2HaEd9rmxjVh7M-3Wg/edit?gid=1191664133#gid=1191664133) |
 
-Penggunaan HTML, CSS, dan JavaScript memenuhi pilihan “teknologi visualisasi lain yang sesuai”; implementasi ini bukan aplikasi Streamlit.
+## Dashboard Pemantauan Ulasan
 
-## 3. Sumber Data dan Alur Model
+Dashboard berupa aplikasi statis berbasis HTML, CSS, dan JavaScript. Data ulasan serta hasil klasifikasi sudah disiapkan di `Dashboard/reviews-data.js`; dashboard tidak melatih atau menjalankan model secara langsung di browser.
 
-### Data ulasan untuk dashboard
+### Ringkasan data yang ditampilkan
 
-Data target berasal dari ekspor ulasan Google Maps Bilik Kucing Depok yang diperoleh melalui Outscraper. Snapshot yang digunakan berisi **303 ulasan**:
+Snapshot ulasan Google Maps Bilik Kucing Depok memuat **303 ulasan**:
 
-| Ringkasan data | Jumlah |
+| Indikator | Jumlah atau nilai |
 | --- | ---: |
 | Seluruh ulasan | 303 |
 | Rating rata-rata | 4,68 / 5 |
 | Ulasan dengan teks | 210 |
 | Ulasan tanpa teks | 93 |
-| Prediksi positif | 187 |
-| Prediksi negatif | 23 |
-| Ulasan yang memiliki foto | 132 |
+| Ulasan dengan sentimen positif | 187 |
+| Ulasan dengan sentimen negatif | 23 |
+| Ulasan dengan foto | 132 |
 | Tautan foto | 901 |
 
-Rating dari seluruh ulasan dapat digunakan untuk ringkasan bisnis. Hanya ulasan yang memiliki teks yang dapat diproses oleh model sentimen.
+Rating bisnis dihitung dari seluruh ulasan. Sentimen hanya tersedia untuk ulasan yang memiliki teks.
 
-Setiap entri di `reviews-data.js` memuat nama tampilan reviewer (`author`), rating (`rating`), tanggal (`date`), teks (`text`), label dan confidence model (`sentiment`, `confidence`), status pemrosesan (`status`), serta daftar tautan foto (`photos`). Ulasan tanpa teks tetap disimpan dengan status `tidak_diprediksi_tanpa_teks`.
+### Fitur
 
-### Training dan inferensi
+- Ringkasan jumlah ulasan, rating rata-rata, dan jumlah ulasan positif atau negatif.
+- Grafik distribusi sentimen dan tren ulasan bulanan.
+- Distribusi rating bintang Google Maps.
+- Galeri foto yang tersedia pada data ekspor.
+- Pencarian ulasan, filter sentimen dan tahun, serta pagination.
+- Tata letak responsif untuk desktop dan ponsel.
 
-Notebook proyek [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mengikuti tahapan CRISP-DM. Data berlabel pada `train_id_en.csv` digunakan untuk melatih dan mengevaluasi dua pendekatan. Sumber data training tersebut adalah [Open Data.csv dari Jakarta Restaurant Sentiment Data](https://github.com/Sleepy-Natto/jakarta-restaurant-sentiment-data/blob/main/Open%20Data.csv) dan [data_train_full.tsv dari Dataset Prosa](https://www.kaggle.com/datasets/ilhamfp31/dataset-prosa?resource=download&select=data_train_full.tsv). Label pada data training diperiksa terhadap rating (`stars`), tetapi rating bukan fitur input model:
+### Batasan dashboard
 
-1. **TF-IDF + Logistic Regression** sebagai baseline pembanding.
-2. **IndoBERT** (`indobenchmark/indobert-base-p1`) yang di-fine-tune untuk klasifikasi teks positif dan negatif.
+- Data merupakan snapshot ekspor Outscraper, bukan feed langsung; pembaruan otomatis dan integrasi Google Maps API belum tersedia.
+- Ulasan tanpa teks tetap berkontribusi pada metrik jumlah ulasan dan rating, tetapi tidak memiliki label sentimen.
+- Label sentimen adalah ringkasan otomatis, bukan penilaian kebenaran. Periksa konteks ulasan secara manual sebelum mengambil keputusan.
+- Isi ulasan, nama tampilan, dan tautan foto di berkas dashboard dapat diakses melalui repository atau situs publik.
 
-Data ulasan Google Maps tidak dicampurkan ke dalam data training atau validation. Setelah pemilihan model, IndoBERT digunakan untuk inferensi pada 210 ulasan Google Maps yang memiliki teks. Rating target tidak dijadikan label sentimen.
+Rincian fitur dan publikasi tersedia di [README Dashboard](Dashboard/README.md).
 
-```text
-train_id_en.csv
-    -> pembersihan dan deduplikasi data berlabel
-    -> split train/validation 80:20 secara stratified
-    -> perbandingan TF-IDF + Logistic Regression dengan IndoBERT
-    -> pemilihan IndoBERT berdasarkan hasil validation
+## Model Sentimen dan API
 
-Ekspor ulasan Google Maps
-    -> inferensi IndoBERT untuk ulasan yang memiliki teks
-    -> ekspor prediksi dan confidence
-    -> reviews-data.js
-    -> dashboard interaktif
-```
+Folder `Model/` berisi notebook eksperimen sentimen, data training, snapshot ulasan target, hasil prediksi, serta berkas layanan API. Model deployment mengklasifikasikan ulasan ke dua kelas: `negatif` dan `positif`.
 
-Dashboard menampilkan prediksi yang telah dihitung sebelumnya; model IndoBERT tidak dijalankan di browser.
+### Alur data dan eksperimen
 
-### Analisis Data Adopsi dan Pencocokan
+1. `train_id_en.csv` digunakan untuk melatih dan mengevaluasi dua pendekatan: TF-IDF + Logistic Regression sebagai baseline, dan IndoBERT fine-tuned.
+2. Sumber data training meliputi [Open Data.csv dari Jakarta Restaurant Sentiment Data](https://github.com/Sleepy-Natto/jakarta-restaurant-sentiment-data/blob/main/Open%20Data.csv) dan [data_train_full.tsv dari Dataset Prosa](https://www.kaggle.com/datasets/ilhamfp31/dataset-prosa?resource=download&select=data_train_full.tsv).
+3. Data dibagi secara stratified dengan rasio 80:20 untuk training dan validation.
+4. IndoBERT dipilih untuk inferensi pada ulasan Google Maps Bilik Kucing. Ulasan target tidak digunakan sebagai data training atau validation; rating target juga tidak dijadikan label sentimen.
+5. Hasil prediksi disimpan di `Model/Outscraper-20261217095216s82a7_indobert_predictions.csv` dan disiapkan untuk konsumsi dashboard.
 
-Notebook [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) menganalisis respons formulir calon adopter dan profil empat kucing yang tersedia untuk adopsi. Analisis mengikuti alur pemahaman bisnis, pembersihan data, eksplorasi, pemeriksaan konsistensi, dan rekomendasi bagi pengelola serta tim AI dan Full-Stack. Notebook ini melengkapi analisis ulasan dan prediksi sentimen; notebook ini bukan evaluasi akurasi model rekomendasi.
+### Evaluasi internal
 
-Data pendukung mengenai calon adopter, kucing, dan pencocokan tersedia di [Spreadsheet Data Adopsi dan Pencocokan](https://docs.google.com/spreadsheets/d/1xTqSfPbIId4OpeS9uryZnambm2HaEd9rmxjVh7M-3Wg/edit?gid=1191664133#gid=1191664133).
-
-Formulir berisi 226 baris dan menghasilkan 220 pendaftar unik serta 223 pasangan pendaftar-kucing setelah pembersihan. Beberapa temuan deskriptif:
-
-- Minat terkonsentrasi pada Dipsy, Merry, dan Alien (49,8% pilihan), sementara 32,3% pilihan mengarah ke empat kucing open adopt yang dianalisis.
-- Sebanyak 65,0% pendaftar belum memiliki kucing; alasan yang sering disebut adalah mencari pendamping (52,3%), dan karakter manja paling banyak dicari (59,1%).
-- Kebutuhan verifikasi admin diperkirakan mencakup 23,2%-27,3% pendaftar, bergantung pada definisi yang digunakan.
-- Komposisi dataset adopter simulasi berbeda dari pendaftar nyata, sehingga hasil dari data simulasi tidak mewakili profil pendaftar operasional.
-
-Hasil ini hanya menggambarkan orang yang mendaftar, bukan seluruh pengunjung atau keberhasilan adopsi. Tidak tersedia label kecocokan maupun hasil adopsi untuk mengukur kualitas sistem rekomendasi. Preferensi gender dan usia diturunkan dari teks bebas dan jarang disebut, sehingga hasilnya merupakan batas bawah. Rekomendasi notebook antara lain memperjelas informasi kucing dan pilihan pada formulir, serta mengumpulkan preferensi secara eksplisit.
-
-## 4. Hasil Evaluasi Model
-
-Evaluasi berikut berasal dari **validation split internal `train_id_en.csv`**, bukan dari ulasan Google Maps Bilik Kucing.
+Evaluasi berikut berasal dari validation split `train_id_en.csv`, bukan dari ulasan target Bilik Kucing:
 
 | Model | Accuracy | Macro-F1 |
 | --- | ---: | ---: |
-| TF-IDF + Logistic Regression | 0,9204 | 0,8344 |
+| TF-IDF + Logistic Regression (word dan character n-gram) | 0,9204 | 0,8344 |
 | IndoBERT fine-tuned | 0,9479 | 0,8728 |
 
-IndoBERT dipilih untuk inferensi karena memperoleh Macro-F1 lebih tinggi pada validation. Ulasan Google Maps belum memiliki label sentimen hasil anotasi manual, sehingga metrik tersebut tidak dapat dianggap sebagai ukuran performa model pada data target.
+Ulasan Google Maps belum memiliki label sentimen hasil anotasi manual. Karena itu, angka validation di atas tidak dapat dianggap sebagai ukuran performa model pada data target.
 
-## 5. Fitur Dashboard
+### API prediksi
 
-- Ringkasan jumlah ulasan, rating rata-rata, sentimen positif, dan jumlah ulasan yang diklasifikasikan.
-- Grafik distribusi sentimen dan tren sentimen per bulan.
-- Distribusi rating bintang Google Maps.
-- Galeri foto yang tersedia pada data ekspor.
-- Daftar ulasan dengan pencarian teks, filter sentimen dan tahun, serta pagination.
-- Tampilan responsif untuk layar desktop dan ponsel.
+API menggunakan FastAPI dan memuat `model.safetensors`, konfigurasi, dan tokenizer dari folder lokal. Layanan tercatat berjalan di Hugging Face Spaces:
 
-## 6. Batasan dan Interpretasi
+| Fungsi | Endpoint |
+| --- | --- |
+| Dokumentasi interaktif | [Swagger `/docs`](https://artixz20-fundraise.hf.space/docs) |
+| Status layanan | [`GET /health`](https://artixz20-fundraise.hf.space/health) |
+| Prediksi sentimen | `POST /predict` |
 
-- Data bersifat **snapshot** dari ekspor Outscraper. Dashboard tidak mengambil ulasan baru secara otomatis dan belum terhubung ke Google Maps API.
-- Sebanyak 93 ulasan tanpa teks tetap dihitung pada metrik ulasan dan rating, tetapi tidak dapat diklasifikasikan berdasarkan teks.
-- Label sentimen dan confidence merupakan keluaran model, bukan penilaian kebenaran. Confidence tidak dikalibrasi sebagai probabilitas kepastian.
-- Data training berbeda domain dari ulasan target Bilik Kucing; pergeseran domain dapat memengaruhi hasil. Tinjau ulasan dan prediksi secara manual sebelum menggunakannya sebagai dasar keputusan bisnis.
-- Ulasan dan tautan foto disimpan di `reviews-data.js` agar dashboard statis dapat menampilkannya. Konten tersebut dapat diakses oleh pengunjung situs publik.
-- Folder ini menyertakan `train_id_en.csv` dan `Outscraper-20261217095216s82a7_indobert_predictions.csv`. CSV mentah yang dibaca notebook (`Outscraper-20261217095216s82a7.csv`) tidak disertakan, sehingga reproduksi inferensi memerlukan file sumber tersebut.
-- Notebook menyertakan output tersimpan untuk meninjau analisis dan hasil tanpa menjalankan ulang. Output juga memuat sebagian data ulasan, sehingga isinya dapat dilihat oleh pengunjung repository publik.
-- CSV prediksi berisi data ulasan dan hasil klasifikasi, sehingga dapat diakses jika repository atau situs dipublikasikan.
+`POST /predict` menerima satu teks ulasan dalam JSON dan membutuhkan header `X-API-Key`. Respons memuat label `negatif` atau `positif` beserta skor softmax kelas terpilih. Skor tersebut bukan rating atau probabilitas yang telah dikalibrasi. Jangan pernah menaruh API key di frontend, README, atau repository; gunakan secret pada backend atau pengaturan layanan.
 
-## 7. Struktur Folder
+Panduan request, error, deployment, dan contoh integrasi backend tersedia di [README Model](Model/README.md).
+
+### Batasan model
+
+- Data training berasal dari domain ulasan restoran, sedangkan ulasan target berasal dari cat cafe; pergeseran domain dapat memengaruhi hasil.
+- Model tidak menyediakan kelas netral.
+- Teks yang melebihi 256 token dipotong saat inferensi.
+- Confidence bukan bukti kebenaran prediksi atau probabilitas terkalibrasi.
+- Performa pada ulasan target belum diukur dengan label anotasi manusia.
+
+## Analisis Data Adopsi dan Pencocokan
+
+Notebook `Data Analisis/BilikKucing.ipynb` menganalisis respons formulir calon adopter dan profil empat kucing open adopt: Petsy, Spot, Merry, dan Boncil. Analisis mencakup pembersihan data, eksplorasi profil dan minat, pemeriksaan konsistensi, serta rekomendasi bagi pengelola dan tim pengembang.
+
+### Data dan temuan ringkas
+
+- Formulir berisi 226 baris awal dan 29 kolom; setelah pembersihan terdapat 220 adopter unik serta 223 pasangan adopter-kucing.
+- Dipsy, Merry, dan Alien menerima 49,8% pilihan. Sebanyak 32,3% pilihan mengarah ke empat kucing open adopt yang dianalisis.
+- Sebanyak 65,0% pendaftar belum memiliki kucing. Alasan mencari pendamping disebut oleh 52,3%, dan karakter manja paling banyak dicari (59,1%).
+- Perkiraan pendaftar yang memerlukan verifikasi admin berkisar 23,2%-27,3%, bergantung pada definisi yang digunakan.
+- Sedikitnya satu penalti kecocokan berlaku pada 38,2% pendaftar untuk Petsy, 53,6% untuk Merry, 70,0% untuk Spot, dan 95,5% untuk Boncil.
+- Dataset adopter simulasi hanya digunakan untuk perbandingan terhadap data nyata dan memiliki komposisi berbeda. Dataset kucing yang dibahas untuk tim AI mencakup 16 profil asli dan 84 profil simulasi.
+
+Data pendukung terdapat pada [Spreadsheet Data Adopsi dan Pencocokan](https://docs.google.com/spreadsheets/d/1xTqSfPbIId4OpeS9uryZnambm2HaEd9rmxjVh7M-3Wg/edit?gid=1191664133#gid=1191664133). Lihat [README Data Analisis](Data%20Analisis/README.md) untuk uraian dan batasan lebih lengkap.
+
+### Batasan analisis
+
+- Data hanya mewakili orang yang mendaftar, bukan seluruh pengunjung kafe.
+- Sebagian besar pilihan (67,7%) mengarah ke kucing di luar empat kucing open adopt tersebut.
+- Preferensi keramahan, energi, jenis kelamin, dan usia diturunkan dari teks bebas; jenis kelamin dan usia jarang disebut sehingga hasilnya merupakan batas bawah.
+- Beberapa hasil bergantung pada definisi pengalaman memelihara kucing, pengelompokan pekerjaan, dan alasan “menambah koleksi”.
+- Tidak tersedia hasil adopsi, data pengembalian, atau label kecocokan. Analisis ini tidak mengukur akurasi rekomendasi maupun dampaknya pada keberhasilan adopsi.
+
+## Ringkasan Evaluasi dan Batasan
+
+| Luaran | Bukti yang tersedia | Yang belum dapat disimpulkan |
+| --- | --- | --- |
+| Dashboard | Ringkasan 303 ulasan dan fitur eksplorasi snapshot. | Tren atau perubahan ulasan terbaru tanpa pembaruan data. |
+| Model sentimen | Accuracy dan Macro-F1 pada validation internal dari data training. | Kinerja terukur pada ulasan Google Maps tanpa label target. |
+| Analisis adopsi | Statistik deskriptif pendaftar dan pemeriksaan konsistensi data. | Keberhasilan adopsi, kualitas rekomendasi, atau dampak sistem. |
+
+## Sumber Data
+
+| Sumber | Penggunaan |
+| --- | --- |
+| Ekspor ulasan Google Maps Bilik Kucing melalui Outscraper | Ringkasan dashboard dan inferensi sentimen pada ulasan berteks. |
+| [Jakarta Restaurant Sentiment Data — Open Data.csv](https://github.com/Sleepy-Natto/jakarta-restaurant-sentiment-data/blob/main/Open%20Data.csv) | Salah satu sumber data training sentimen. |
+| [Dataset Prosa — data_train_full.tsv](https://www.kaggle.com/datasets/ilhamfp31/dataset-prosa?resource=download&select=data_train_full.tsv) | Salah satu sumber data training sentimen. |
+| Form calon adopter dan profil kucing | Analisis agregat pada notebook adopsi; data sumber tidak disertakan di repository. |
+| Spreadsheet data calon adopter dan kucing | Referensi data pendukung untuk analisis pencocokan. |
+
+## Struktur Repository
 
 ```text
 Dashboard-Sentimen/
-├── index.html
-├── styles.css
-├── app.js
-├── reviews-data.js
-├── Sentimen_Bilik_Kucing.ipynb
+├── Dashboard/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── reviews-data.js
+│   ├── LOGO/
+│   ├── ILLUSTRATIONS/
+│   └── README.md
+├── Model/
+│   ├── app.py
+│   ├── inference.py
+│   ├── model.safetensors
+│   ├── config.json
+│   ├── tokenizer.json
+│   ├── tokenizer_config.json
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   ├── Sentimen_Bilik_Kucing.ipynb
+│   ├── train_id_en.csv
+│   ├── Outscraper-20261217095216s82a7.csv
+│   ├── Outscraper-20261217095216s82a7_indobert_predictions.csv
+│   └── README.md
 ├── Data Analisis/
-│   └── BilikKucing.ipynb
-├── Outscraper-20261217095216s82a7_indobert_predictions.csv
-├── train_id_en.csv
-├── LOGO/
-│   └── logo ig white.png
-├── ILLUSTRATIONS/
-│   ├── Blob 1.png
-│   ├── Cloud 1.png
-│   ├── Dusty 1 - Copy.png
-│   └── Dusty 2 - Copy.png
+│   ├── BilikKucing.ipynb
+│   └── README.md
 └── README.md
 ```
 
-## 8. Menjalankan Secara Lokal
+## Menjalankan Dashboard Secara Lokal
 
-Dashboard tidak memerlukan instalasi paket. Buka `index.html` di browser, atau jalankan server statis sederhana dari folder ini:
+Dashboard tidak membutuhkan instalasi paket. Dari root repository, jalankan server statis:
 
 ```powershell
+Set-Location .\Dashboard
 python -m http.server 8000
 ```
 
-Kemudian buka `http://localhost:8000`.
+Buka `http://localhost:8000` di browser. Cara publikasi ke Vercel dijelaskan di [README Dashboard](Dashboard/README.md). Cara menjalankan notebook dan API model dijelaskan di [README Model](Model/README.md); notebook analisis adopter dijelaskan di [README Data Analisis](Data%20Analisis/README.md).
 
-### Notebook dan output eksperimen
+## Privasi dan Penggunaan Data
 
-Notebook [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) menyimpan output analisis, grafik, evaluasi, dan inferensi sebagai bukti hasil eksperimen. Output tersebut dapat ditinjau langsung di GitHub tanpa menjalankan ulang notebook. Dashboard juga tidak memerlukan notebook untuk berjalan.
-
-Untuk mereproduksi eksperimen, gunakan `train_id_en.csv` dan sediakan CSV mentah `Outscraper-20261217095216s82a7.csv` yang tidak disertakan di folder ini. Sesuaikan direktori data pada cell setup dengan lokasi file. Setup notebook saat ini menggunakan lingkungan Google Colab asal.
-
-Notebook analisis adopter [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) juga menggunakan lingkungan Google Colab. Untuk menjalankannya ulang, siapkan file sumber formulir adopter dan profil kucing yang digunakan notebook; file sumber tersebut tidak disertakan di repository. Notebook menghasilkan berkas teranonimkan untuk penggunaan tim internal. Jangan mengunggah data sumber atau berkas serah-terima berisi data pendaftar ke repository publik.
-
-## 9. Publikasi di Vercel
-
-Dashboard ini merupakan situs statis HTML, CSS, dan JavaScript. Tidak memerlukan backend, framework, atau proses build.
-
-1. Push repository proyek ke GitHub.
-2. Masuk ke Vercel, pilih **Add New → Project**, lalu impor repository GitHub tersebut.
-3. Pada konfigurasi proyek, atur **Root Directory** ke `dashboard/Dashboard-Sentimen` jika repository berisi folder proyek lengkap. Jika isi folder `Dashboard-Sentimen` sudah berada langsung di root repository, gunakan `.`.
-4. Pilih **Other** sebagai framework preset. Aktifkan **Override** pada Build Command dan biarkan kolomnya kosong agar Vercel melewati proses build. Karena folder ini tidak memiliki direktori `public`, Output Directory default-nya adalah root (`.`), yaitu folder yang berisi `index.html`.
-5. Pilih **Deploy**. Setelah deployment pertama selesai, Vercel menampilkan URL situs. Commit berikutnya ke branch yang terhubung akan memicu deployment baru.
-
-Vercel harus menerima folder yang berisi `index.html`, `styles.css`, `app.js`, `reviews-data.js`, serta folder aset `LOGO` dan `ILLUSTRATIONS`. Tinjau kembali konten `reviews-data.js`, CSV prediksi, dan output notebook sebelum publikasi karena isinya dapat diakses melalui repository publik.
-
-## 10. Bukti Main Quest dan Side Quest
-
-| Area quest | Bukti dalam proyek |
-| --- | --- |
-| Main Quest Data Science | [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mendokumentasikan analisis ulasan Google Maps; [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) mendokumentasikan analisis profil dan minat calon adopter serta pemeriksaan data. |
-| Main Quest Model Prediksi | Notebook yang sama membandingkan TF-IDF + Logistic Regression dengan IndoBERT pada validation split. Hasil dan batas interpretasinya dirangkum pada bagian [Hasil Evaluasi Model](#hasil-evaluasi-model). |
-| Side Quest: Dasbor untuk Memantau Bisnis | [index.html](index.html), [app.js](app.js), dan [styles.css](styles.css) membentuk dashboard interaktif dengan indikator bisnis, grafik, pencarian, serta filter. |
-| Data dan hasil inferensi | [reviews-data.js](reviews-data.js) berisi snapshot ulasan Google Maps dan keluaran prediksi IndoBERT yang digunakan dashboard. |
-| Pembaruan data otomatis dan integrasi Full-Stack | Belum diimplementasikan pada versi ini; statusnya dijelaskan pada [Keterkaitan dengan Quest](#keterkaitan-dengan-quest). |
+- Berkas ulasan dan prediksi dapat berisi teks ulasan, nama tampilan, atau tautan foto. Tinjau isi data sebelum membuat repository atau situs menjadi publik.
+- Snapshot dashboard bersifat statis; mengganti data memerlukan pembaruan berkas dashboard dan hasil terkait.
+- Jangan menaruh API key atau secret dalam kode frontend, notebook yang dibagikan, atau Git. Konfigurasikan secret pada layanan atau backend.
+- Data sumber calon adopter dapat memuat informasi pribadi dan tidak disertakan di repository. Gunakan hanya ekspor anonim untuk kebutuhan internal dan jangan mempublikasikan data pendaftar.
+- Pastikan izin akses dan publikasi spreadsheet serta sumber data pihak ketiga sesuai ketentuan pemiliknya.

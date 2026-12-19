@@ -1,4 +1,4 @@
-# Dashboard Pemantauan Bisnis Bilik Kucing
+# Dashboard dan Analisis Data Bilik Kucing
 
 Dashboard interaktif untuk membantu pemantauan ulasan pelanggan Bilik Kucing Depok dari Google Maps. Dashboard ini merupakan implementasi **Side Quest: Dasbor untuk Memantau Bisnis** pada proyek Capstone, dan menyajikan hasil analisis data serta prediksi sentimen IndoBERT dari notebook proyek.
 
@@ -9,7 +9,7 @@ Dashboard interaktif untuk membantu pemantauan ulasan pelanggan Bilik Kucing Dep
 1. [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
 2. [Keterkaitan dengan Quest](#keterkaitan-dengan-quest)
 3. [Sumber Data dan Alur Model](#sumber-data-dan-alur-model)
-   - [Analisis pola adopsi calon adopter](#analisis-pola-adopsi-calon-adopter)
+   - [Analisis Data Adopsi dan Pencocokan](#analisis-data-adopsi-dan-pencocokan)
 4. [Hasil Evaluasi Model](#hasil-evaluasi-model)
 5. [Fitur Dashboard](#fitur-dashboard)
 6. [Batasan dan Interpretasi](#batasan-dan-interpretasi)
@@ -61,7 +61,7 @@ Setiap entri di `reviews-data.js` memuat nama tampilan reviewer (`author`), rati
 
 ### Training dan inferensi
 
-Notebook proyek [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mengikuti tahapan CRISP-DM. Data berlabel pada `train_id_en.csv` digunakan untuk melatih dan mengevaluasi dua pendekatan. Label pada data training diperiksa terhadap rating (`stars`), tetapi rating bukan fitur input model:
+Notebook proyek [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mengikuti tahapan CRISP-DM. Data berlabel pada `train_id_en.csv` digunakan untuk melatih dan mengevaluasi dua pendekatan. Sumber data training tersebut adalah [Open Data.csv dari Jakarta Restaurant Sentiment Data](https://github.com/Sleepy-Natto/jakarta-restaurant-sentiment-data/blob/main/Open%20Data.csv) dan [data_train_full.tsv dari Dataset Prosa](https://www.kaggle.com/datasets/ilhamfp31/dataset-prosa?resource=download&select=data_train_full.tsv). Label pada data training diperiksa terhadap rating (`stars`), tetapi rating bukan fitur input model:
 
 1. **TF-IDF + Logistic Regression** sebagai baseline pembanding.
 2. **IndoBERT** (`indobenchmark/indobert-base-p1`) yang di-fine-tune untuk klasifikasi teks positif dan negatif.
@@ -84,9 +84,11 @@ Ekspor ulasan Google Maps
 
 Dashboard menampilkan prediksi yang telah dihitung sebelumnya; model IndoBERT tidak dijalankan di browser.
 
-### Analisis pola adopsi calon adopter
+### Analisis Data Adopsi dan Pencocokan
 
 Notebook [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) menganalisis respons formulir calon adopter dan profil empat kucing yang tersedia untuk adopsi. Analisis mengikuti alur pemahaman bisnis, pembersihan data, eksplorasi, pemeriksaan konsistensi, dan rekomendasi bagi pengelola serta tim AI dan Full-Stack. Notebook ini melengkapi analisis ulasan dan prediksi sentimen; notebook ini bukan evaluasi akurasi model rekomendasi.
+
+Data pendukung mengenai calon adopter, kucing, dan pencocokan tersedia di [Spreadsheet Data Adopsi dan Pencocokan](https://docs.google.com/spreadsheets/d/1xTqSfPbIId4OpeS9uryZnambm2HaEd9rmxjVh7M-3Wg/edit?gid=1191664133#gid=1191664133).
 
 Formulir berisi 226 baris dan menghasilkan 220 pendaftar unik serta 223 pasangan pendaftar-kucing setelah pembersihan. Beberapa temuan deskriptif:
 

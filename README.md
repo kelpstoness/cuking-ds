@@ -9,6 +9,7 @@ Dashboard interaktif untuk membantu pemantauan ulasan pelanggan Bilik Kucing Dep
 1. [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
 2. [Keterkaitan dengan Quest](#keterkaitan-dengan-quest)
 3. [Sumber Data dan Alur Model](#sumber-data-dan-alur-model)
+   - [Analisis pola adopsi calon adopter](#analisis-pola-adopsi-calon-adopter)
 4. [Hasil Evaluasi Model](#hasil-evaluasi-model)
 5. [Fitur Dashboard](#fitur-dashboard)
 6. [Batasan dan Interpretasi](#batasan-dan-interpretasi)
@@ -83,6 +84,19 @@ Ekspor ulasan Google Maps
 
 Dashboard menampilkan prediksi yang telah dihitung sebelumnya; model IndoBERT tidak dijalankan di browser.
 
+### Analisis pola adopsi calon adopter
+
+Notebook [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) menganalisis respons formulir calon adopter dan profil empat kucing yang tersedia untuk adopsi. Analisis mengikuti alur pemahaman bisnis, pembersihan data, eksplorasi, pemeriksaan konsistensi, dan rekomendasi bagi pengelola serta tim AI dan Full-Stack. Notebook ini melengkapi analisis ulasan dan prediksi sentimen; notebook ini bukan evaluasi akurasi model rekomendasi.
+
+Formulir berisi 226 baris dan menghasilkan 220 pendaftar unik serta 223 pasangan pendaftar-kucing setelah pembersihan. Beberapa temuan deskriptif:
+
+- Minat terkonsentrasi pada Dipsy, Merry, dan Alien (49,8% pilihan), sementara 32,3% pilihan mengarah ke empat kucing open adopt yang dianalisis.
+- Sebanyak 65,0% pendaftar belum memiliki kucing; alasan yang sering disebut adalah mencari pendamping (52,3%), dan karakter manja paling banyak dicari (59,1%).
+- Kebutuhan verifikasi admin diperkirakan mencakup 23,2%-27,3% pendaftar, bergantung pada definisi yang digunakan.
+- Komposisi dataset adopter simulasi berbeda dari pendaftar nyata, sehingga hasil dari data simulasi tidak mewakili profil pendaftar operasional.
+
+Hasil ini hanya menggambarkan orang yang mendaftar, bukan seluruh pengunjung atau keberhasilan adopsi. Tidak tersedia label kecocokan maupun hasil adopsi untuk mengukur kualitas sistem rekomendasi. Preferensi gender dan usia diturunkan dari teks bebas dan jarang disebut, sehingga hasilnya merupakan batas bawah. Rekomendasi notebook antara lain memperjelas informasi kucing dan pilihan pada formulir, serta mengumpulkan preferensi secara eksplisit.
+
 ## 4. Hasil Evaluasi Model
 
 Evaluasi berikut berasal dari **validation split internal `train_id_en.csv`**, bukan dari ulasan Google Maps Bilik Kucing.
@@ -123,6 +137,8 @@ Dashboard-Sentimen/
 ├── app.js
 ├── reviews-data.js
 ├── Sentimen_Bilik_Kucing.ipynb
+├── Data Analisis/
+│   └── BilikKucing.ipynb
 ├── Outscraper-20261217095216s82a7_indobert_predictions.csv
 ├── train_id_en.csv
 ├── LOGO/
@@ -151,6 +167,8 @@ Notebook [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) menyimpan ou
 
 Untuk mereproduksi eksperimen, gunakan `train_id_en.csv` dan sediakan CSV mentah `Outscraper-20261217095216s82a7.csv` yang tidak disertakan di folder ini. Sesuaikan direktori data pada cell setup dengan lokasi file. Setup notebook saat ini menggunakan lingkungan Google Colab asal.
 
+Notebook analisis adopter [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) juga menggunakan lingkungan Google Colab. Untuk menjalankannya ulang, siapkan file sumber formulir adopter dan profil kucing yang digunakan notebook; file sumber tersebut tidak disertakan di repository. Notebook menghasilkan berkas teranonimkan untuk penggunaan tim internal. Jangan mengunggah data sumber atau berkas serah-terima berisi data pendaftar ke repository publik.
+
 ## 9. Publikasi di Vercel
 
 Dashboard ini merupakan situs statis HTML, CSS, dan JavaScript. Tidak memerlukan backend, framework, atau proses build.
@@ -167,7 +185,7 @@ Vercel harus menerima folder yang berisi `index.html`, `styles.css`, `app.js`, `
 
 | Area quest | Bukti dalam proyek |
 | --- | --- |
-| Main Quest Data Science | [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mendokumentasikan pemahaman data ulasan Google Maps, pemeriksaan kualitas data, analisis rating/teks, dan persiapan data. |
+| Main Quest Data Science | [Sentimen_Bilik_Kucing.ipynb](Sentimen_Bilik_Kucing.ipynb) mendokumentasikan analisis ulasan Google Maps; [BilikKucing.ipynb](Data%20Analisis/BilikKucing.ipynb) mendokumentasikan analisis profil dan minat calon adopter serta pemeriksaan data. |
 | Main Quest Model Prediksi | Notebook yang sama membandingkan TF-IDF + Logistic Regression dengan IndoBERT pada validation split. Hasil dan batas interpretasinya dirangkum pada bagian [Hasil Evaluasi Model](#hasil-evaluasi-model). |
 | Side Quest: Dasbor untuk Memantau Bisnis | [index.html](index.html), [app.js](app.js), dan [styles.css](styles.css) membentuk dashboard interaktif dengan indikator bisnis, grafik, pencarian, serta filter. |
 | Data dan hasil inferensi | [reviews-data.js](reviews-data.js) berisi snapshot ulasan Google Maps dan keluaran prediksi IndoBERT yang digunakan dashboard. |
